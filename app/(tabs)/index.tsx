@@ -1,98 +1,141 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { StyleSheet, Text, View, TextInput, TouchableOpacity, ScrollView, Image } from 'react-native'
+import React from 'react'
+import { SafeAreaView } from 'react-native-safe-area-context'
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
-
-export default function HomeScreen() {
+const index = () => {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <SafeAreaView className="flex-1 bg-rose-100">
+      <ScrollView className="flex-1" showsVerticalScrollIndicator={false}>
+        <View className="flex-1 items-center justify-center px-6 py-10">
+          
+          {/* Profile Image Circle */}
+          <View className="mb-8 mt-4">
+            <View className="w-32 h-32 rounded-full bg-white items-center justify-center shadow-lg">
+              <View className="w-28 h-28 rounded-full bg-gray-200 overflow-hidden">
+                {/* Replace with actual image */}
+                <View className="w-full h-full bg-gradient-to-b from-rose-300 to-rose-400" />
+              </View>
+            </View>
+            <Text className="text-4xl font-bold text-white text-center mt-4">Hello</Text>
+          </View>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
-  );
+          {/* Sign Up Card */}
+          <View className="w-full bg-white rounded-3xl shadow-2xl p-6 mb-6">
+            <Text className="text-2xl font-bold text-gray-800 mb-6 text-center">Sign Up</Text>
+
+            {/* Full Name Input */}
+            <View className="mb-4">
+              <View className="flex-row items-center bg-gray-50 rounded-2xl px-4 py-3 border border-gray-200">
+                <Text className="text-red-500 text-lg mr-3"></Text>
+                <TextInput
+                  placeholder="Full Name"
+                  placeholderTextColor="#9ca3af"
+                  className="flex-1 text-gray-800 text-base"
+                />
+              </View>
+            </View>
+
+            {/* Email Input */}
+            <View className="mb-4">
+              <View className="flex-row items-center bg-gray-50 rounded-2xl px-4 py-3 border border-gray-200">
+                <Text className="text-red-500 text-lg mr-3"></Text>
+                <TextInput
+                  placeholder="Email"
+                  placeholderTextColor="#9ca3af"
+                  className="flex-1 text-gray-800 text-base"
+                  keyboardType="email-address"
+                  autoCapitalize="none"
+                />
+              </View>
+            </View>
+
+            {/* Username Input */}
+            <View className="mb-4">
+              <View className="flex-row items-center bg-gray-50 rounded-2xl px-4 py-3 border border-gray-200">
+                <Text className="text-red-500 text-lg mr-3"></Text>
+                <TextInput
+                  placeholder="Username"
+                  placeholderTextColor="#9ca3af"
+                  className="flex-1 text-gray-800 text-base"
+                  autoCapitalize="none"
+                />
+              </View>
+            </View>
+
+            {/* Phone Input */}
+            <View className="mb-4">
+              <View className="flex-row items-center bg-gray-50 rounded-2xl px-4 py-3 border border-gray-200">
+                <Text className="text-red-500 text-lg mr-3"></Text>
+                <TextInput
+                  placeholder="Phone Number"
+                  placeholderTextColor="#9ca3af"
+                  className="flex-1 text-gray-800 text-base"
+                  keyboardType="phone-pad"
+                />
+              </View>
+            </View>
+
+            {/* Password Input */}
+            <View className="mb-4">
+              <View className="flex-row items-center bg-gray-50 rounded-2xl px-4 py-3 border border-gray-200">
+                <Text className="text-red-500 text-lg mr-3"></Text>
+                <TextInput
+                  placeholder="Password"
+                  placeholderTextColor="#9ca3af"
+                  className="flex-1 text-gray-800 text-base"
+                  secureTextEntry
+                />
+                <Text className="text-red-500 text-lg ml-2"></Text>
+              </View>
+            </View>
+
+            {/* Confirm Password Input */}
+            <View className="mb-6">
+              <View className="flex-row items-center bg-gray-50 rounded-2xl px-4 py-3 border border-gray-200">
+                <Text className="text-red-500 text-lg mr-3"></Text>
+                <TextInput
+                  placeholder="Confirm Password"
+                  placeholderTextColor="#9ca3af"
+                  className="flex-1 text-gray-800 text-base"
+                  secureTextEntry
+                />
+                <Text className="text-red-500 text-lg ml-2"></Text>
+              </View>
+            </View>
+
+            {/* Sign Up Button */}
+            <TouchableOpacity className="bg-red-500 rounded-full py-4 shadow-lg mb-4">
+              <Text className="text-white text-center font-bold text-lg">SIGN UP</Text>
+            </TouchableOpacity>
+
+            {/* Footer Links */}
+            <View className="flex-row justify-between items-center mt-2">
+              <TouchableOpacity>
+                <Text className="text-red-500 text-sm font-medium">Forgot Password?</Text>
+              </TouchableOpacity>
+              <TouchableOpacity>
+                <Text className="text-red-500 text-sm font-medium">Log in</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+
+          {/* Social Sign Up Options */}
+          <View className="w-full space-y-3 mb-4">
+            <TouchableOpacity className="bg-white rounded-full py-3 px-6 shadow-md flex-row items-center justify-center mb-3">
+              <Text className="text-gray-700 font-medium">Continue with Google</Text>
+            </TouchableOpacity>
+            
+            <TouchableOpacity className="bg-white rounded-full py-3 px-6 shadow-md flex-row items-center justify-center">
+              <Text className="text-gray-700 font-medium">Continue with Apple</Text>
+            </TouchableOpacity>
+          </View>
+
+        </View>
+      </ScrollView>
+    </SafeAreaView>
+  )
 }
 
-const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
-});
+export default index
+
+const styles = StyleSheet.create({})
