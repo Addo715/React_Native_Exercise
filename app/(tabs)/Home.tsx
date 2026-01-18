@@ -2,7 +2,7 @@ import { StyleSheet, Text, View, TextInput, TouchableOpacity, ScrollView, Image 
 import React from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
-const index = () => {
+const Home = () => {
   return (
     <SafeAreaView className="flex-1 bg-rose-100">
       <ScrollView className="flex-1" showsVerticalScrollIndicator={false}>
@@ -136,6 +136,6 @@ const index = () => {
   )
 }
 
-export default index
+export default Home
 
 const styles = StyleSheet.create({})
