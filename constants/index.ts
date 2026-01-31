@@ -17,33 +17,56 @@
 //     },
 // ];
 
-import uuid from 'react-native-uuid';
+import uuid from "react-native-uuid";
+import { Plus } from 'lucide-react-native';
 
 export const users = [
-
-    {
-        title: "Welcome to MyApp",
-        description: "Your journey to seamless productivity starts here.",
-//         image: require('@/assets/images/bur.jpg'),
-        id: uuid.v4(),
-    },
-    {
-        title: "Welcome to MyApp",
-        description: "Your journey to seamless productivity starts here.",
-//         image: require('@/assets/images/bur.jpg'),
-        id: uuid.v4(),
-    },
-    {
-        title: "Welcome to MyApp",
-        description: "Your journey to seamless productivity starts here.",
-//         image: require('@/assets/images/bur.jpg'),
-        id: uuid.v4(),
-    },
-    {
-        title: "Welcome to MyApp",
-        description: "Your journey to seamless productivity starts here.",
-//         image: require('@/assets/images/bur.jpg'),
-        id: uuid.v4(),
-    },
-
+  {
+    title: "Burger King",
+    description: "Spicy, crispy.",
+    image: require("@/assets/images/burgur.png"),
+    price: "$5.50",
+    icon: Plus,
+    id: uuid.v4(),
+  },
+  {
+    title: "Burger King",
+    description: "Spicy, crispy",
+    image: require("@/assets/images/burgur.png"),
+     price: "$5.50",
+     icon: Plus,
+    id: uuid.v4(),
+  },
+  {
+    title: "Burger King",
+    description: "Spicy, crispy",
+    image: require("@/assets/images/burgur.png"),
+     price: "$5.50",
+     icon: Plus,
+    id: uuid.v4(),
+  },
+  {
+    title: "Burger King",
+    description: "Spicy, crispy",
+    image: require("@/assets/images/burgur.png"),
+     price: "$5.50",
+     icon: Plus,
+    id: uuid.v4(),
+  },
+  {
+    title: "Burger King",
+    description: "Spicy, crispy",
+    image: require("@/assets/images/burgur.png"),
+     price: "$5.50",
+     icon: Plus,
+    id: uuid.v4(),
+  },
+  {
+    title: "Burger King",
+    description: "Spicy, crispy",
+    image: require("@/assets/images/burgur.png"),
+     price: "$5.50",
+     icon: Plus,
+    id: uuid.v4(),
+  },
 ];
