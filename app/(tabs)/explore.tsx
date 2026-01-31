@@ -1,45 +1,25 @@
 import React from "react";
-import { StyleSheet, Text, View, FlatList } from "react-native";
+import { Text, View, FlatList } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import uuid from "react-native-uuid"
+import uuid from "react-native-uuid";
+import {users} from "../../constants/index"
 
-const explore = () => {
-  const users = [
-    { id: "uuid.v4()", name: "John Doe" },
-    { id: "uuid.v4()", name: "Jane Smith" },
-    { id: "uuid.v4()", name: "Jane Smith" },
-    { id: "uuid.v4()", name: "Jane Smith" },
-    { id: "uuid.v4()", name: "Jane Smith" },
-    { id: "uuid.v4()", name: "Bob Johnson" },
-    { id: "uuid.v4()", name: "Bob Johnson" },
-    { id: "uuid.v4()", name: "Bob Johnson" },
-    { id: "uuid.v4()", name: "Alice Williams" },
-    { id: "uuid.v4()", name: "Alice Williams" },
-    { id: "uuid.v4()", name: "Alice Williams" },
-    { id: "uuid.v4()", name: "Alice Williams" },
-    { id: "uuid.v4()", name: "Alice Williams" },
-    { id: "uuid.v4()", name: "Alice Williams" },
-  ];
-
+const Explore = () => {
+ 
   return (
     <SafeAreaView>
-      <FlatList 
-      data={users}
-      renderItem={({item})=>(
-        <View>
-          <Text>{item.name}</Text>
-        </View>
-
-  )}
-      keyExtractor={(item) => item.id}
+      <FlatList
+        data={users}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <View>
+            <Text>{item.title}</Text>
+            <Text>{item.description}</Text>
+          </View>
+        )}
       />
-      
-
-   
     </SafeAreaView>
   );
 };
 
-export default explore;
-
-const styles = StyleSheet.create({});
+export default Explore;
